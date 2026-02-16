@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🍼 Little One — Newborn Daily Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+
+:root {
+  --bg: #FFF8F0;
+  --card: #FFFFFF;
+  --pink: #F8A4B8;
+  --pink-soft: #FDE8EE;
+  --lavender: #C5B4E3;
+  --lavender-soft: #EDE7F6;
+  --mint: #A8E6CF;
+  --mint-soft: #E0F7EC;
+  --peach: #FFCBA4;
+  --peach-soft: #FFF0E1;
+  --sky: #89CFF0;
+  --sky-soft: #E1F1FD;
+  --yellow: #FFE08A;
+  --yellow-soft: #FFF8E1;
+  --text: #3D3043;
+  --text-light: #8E7A94;
+  --shadow: rgba(61,48,67,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Floating bubbles background */
+.bubbles {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.bubble {
+  position: absolute; border-radius: 50%; opacity: 0.15;
+  animation: floatBubble linear infinite;
+}
+@keyframes floatBubble {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+.app { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 16px 100px; }
+
+/* Header */
+.header {
+  text-align: center; padding: 40px 0 20px;
+}
+.header .icon { font-size: 3em; margin-bottom: 8px; animation: rock 2s ease-in-out infinite; }
+@keyframes rock {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+.header h1 {
+  font-family: 'Playfair Display', serif; font-size: 1.8em;
+  font-weight: 600; color: var(--text); margin-bottom: 4px;
+}
+.header p { color: var(--text-light); font-size: 0.9em; font-weight: 300; }
+
+/* Navigation pills */
+.nav {
+  display: flex; gap: 8px; overflow-x: auto; padding: 16px 0;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-pill {
+  flex-shrink: 0; padding: 10px 18px; border-radius: 24px;
+  font-size: 0.85em; font-weight: 600; cursor: pointer;
+  border: none; transition: all 0.3s ease;
+  background: var(--card); color: var(--text-light);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.nav-pill.active { background: var(--pink); color: #fff; box-shadow: 0 4px 16px rgba(248,164,184,0.4); }
+.nav-pill:hover { transform: translateY(-2px); }
+
+/* Section */
+.section { display: none; }
+.section.active { display: block; animation: fadeUp 0.4s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3em; margin: 20px 0 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* Cards */
+.card {
+  background: var(--card); border-radius: 20px; padding: 20px;
+  margin-bottom: 14px; box-shadow: 0 4px 20px var(--shadow);
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(61,48,67,0.12); }
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  border-radius: 20px 20px 0 0;
+}
+.card.pink::before { background: linear-gradient(90deg, var(--pink), var(--peach)); }
+.card.lavender::before { background: linear-gradient(90deg, var(--lavender), var(--sky)); }
+.card.mint::before { background: linear-gradient(90deg, var(--mint), var(--yellow)); }
+.card.peach::before { background: linear-gradient(90deg, var(--peach), var(--pink)); }
+.card.sky::before { background: linear-gradient(90deg, var(--sky), var(--lavender)); }
+.card.yellow::before { background: linear-gradient(90deg, var(--yellow), var(--mint)); }
+
+.card-icon { font-size: 2em; margin-bottom: 8px; }
+.card h3 { font-size: 1.05em; font-weight: 700; margin-bottom: 6px; }
+.card p { font-size: 0.88em; line-height: 1.7; color: var(--text-light); font-weight: 400; }
+.card ul { list-style: none; margin-top: 8px; }
+.card ul li {
+  padding: 6px 0; font-size: 0.88em; color: var(--text-light);
+  border-bottom: 1px solid #f5f0eb; display: flex; align-items: flex-start; gap: 8px;
+}
+.card ul li:last-child { border: none; }
+.card ul li::before { content: ''; display: none; }
+.li-icon { flex-shrink: 0; font-size: 1em; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: ''; position: absolute; left: 10px; top: 8px; bottom: 8px;
+  width: 2px; background: linear-gradient(to bottom, var(--pink), var(--lavender), var(--mint));
+  border-radius: 2px;
+}
+.tl-item { position: relative; margin-bottom: 18px; }
+.tl-dot {
+  position: absolute; left: -24px; top: 4px;
+  width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--card);
+  box-shadow: 0 0 0 2px var(--pink);
+}
+.tl-item:nth-child(2) .tl-dot { box-shadow: 0 0 0 2px var(--lavender); }
+.tl-item:nth-child(3) .tl-dot { box-shadow: 0 0 0 2px var(--mint); }
+.tl-item:nth-child(4) .tl-dot { box-shadow: 0 0 0 2px var(--peach); }
+.tl-item:nth-child(5) .tl-dot { box-shadow: 0 0 0 2px var(--sky); }
+.tl-item:nth-child(6) .tl-dot { box-shadow: 0 0 0 2px var(--yellow); }
+.tl-time { font-size: 0.75em; font-weight: 700; color: var(--pink); text-transform: uppercase; letter-spacing: 0.5px; }
+.tl-title { font-weight: 700; font-size: 0.95em; margin: 2px 0; }
+.tl-desc { font-size: 0.83em; color: var(--text-light); line-height: 1.6; }
+
+/* Tip box */
+.tip {
+  background: linear-gradient(135deg, var(--yellow-soft), var(--peach-soft));
+  border-radius: 16px; padding: 16px 18px; margin: 14px 0;
+  font-size: 0.88em; line-height: 1.7; color: var(--text);
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.tip-icon { font-size: 1.3em; flex-shrink: 0; }
+
+/* Checklist */
+.check-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid #f5f0eb; cursor: pointer;
+  transition: opacity 0.3s;
+}
+.check-item:last-child { border: none; }
+.check-box {
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--lavender);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s ease; font-size: 0.7em;
+}
+.check-item.done .check-box { background: var(--mint); border-color: var(--mint); }
+.check-item.done .check-text { text-decoration: line-through; opacity: 0.5; }
+.check-text { font-size: 0.9em; }
+.check-time { font-size: 0.75em; color: var(--text-light); margin-left: auto; flex-shrink: 0; }
+
+/* Tracker */
+.tracker-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px;
+}
+.tracker-btn {
+  background: var(--card); border: 2px solid #f0ebe5; border-radius: 16px;
+  padding: 16px 10px; text-align: center; cursor: pointer;
+  transition: all 0.3s ease; font-family: inherit;
+}
+.tracker-btn:hover { transform: scale(1.05); }
+.tracker-btn:active { transform: scale(0.95); }
+.tracker-btn .t-icon { font-size: 1.8em; display: block; margin-bottom: 4px; }
+.tracker-btn .t-label { font-size: 0.75em; font-weight: 600; color: var(--text-light); }
+.tracker-btn .t-count { font-size: 1.1em; font-weight: 800; color: var(--text); margin-top: 2px; }
+.tracker-btn.fed { border-color: var(--pink); background: var(--pink-soft); }
+.tracker-btn.slept { border-color: var(--lavender); background: var(--lavender-soft); }
+.tracker-btn.diaper { border-color: var(--mint); background: var(--mint-soft); }
+
+.tracker-log {
+  margin-top: 14px; max-height: 200px; overflow-y: auto;
+}
+.log-entry {
+  display: flex; align-items: center; gap: 10px; padding: 8px 0;
+  font-size: 0.83em; border-bottom: 1px solid #f5f0eb;
+}
+.log-entry .log-time { color: var(--text-light); font-weight: 600; min-width: 50px; }
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(255,248,240,0.92); backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(61,48,67,0.06);
+  display: flex; justify-content: center; gap: 4px;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  z-index: 10; max-width: 480px; margin: 0 auto;
+}
+.bnav-item {
+  flex: 1; text-align: center; padding: 8px 4px; cursor: pointer;
+  border-radius: 12px; transition: all 0.3s; border: none;
+  background: none; font-family: inherit;
+}
+.bnav-item .bi-icon { font-size: 1.4em; display: block; }
+.bnav-item .bi-label { font-size: 0.65em; font-weight: 600; color: var(--text-light); margin-top: 2px; }
+.bnav-item.active { background: var(--pink-soft); }
+.bnav-item.active .bi-label { color: var(--pink); }
+
+/* Responsive */
+@media (max-width: 380px) {
+  .header h1 { font-size: 1.5em; }
+  .tracker-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bubbles" id="bubbles"></div>
+
+<div class="app">
+  <div class="header">
+    <div class="icon">👶</div>
+    <h1>Little One</h1>
+    <p>Your newborn daily care guide</p>
+  </div>
+
+  <!-- Top nav pills -->
+  <div class="nav" id="nav">
+    <button class="nav-pill active" data-tab="routine">🕐 Routine</button>
+    <button class="nav-pill" data-tab="feeding">🍼 Feeding</button>
+    <button class="nav-pill" data-tab="sleep">😴 Sleep</button>
+    <button class="nav-pill" data-tab="hygiene">🛁 Hygiene</button>
+    <button class="nav-pill" data-tab="health">💊 Health</button>
+    <button class="nav-pill" data-tab="tracker">📊 Tracker</button>
+  </div>
+
+  <!-- ROUTINE -->
+  <div class="section active" id="routine">
+    <h2 class="section-title">🌅 Daily Routine</h2>
+    <p style="font-size:0.88em;color:var(--text-light);margin-bottom:16px;line-height:1.7">
+      Newborns don't follow strict schedules, but a gentle rhythm helps. Here's a flexible daily flow:
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">🌅 6:00 – 8:00 AM</div>
+        <div class="tl-title">Morning Wake & Feed</div>
+        <div class="tl-desc">Feed baby (breast or bottle). Change diaper. Gentle cuddles and soft talking. Open curtains — natural light helps set their body clock.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">🌤 8:00 – 11:00 AM</div>
+        <div class="tl-title">Awake Time & Tummy Time</div>
+        <div class="tl-desc">Short tummy time sessions (3–5 min). Sing, make eye contact. Baby will nap after 45–90 min of being awake. Feed again before/after nap.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">☀️ 11:00 AM – 2:00 PM</div>
+        <div class="tl-title">Midday Feeds & Naps</div>
+        <div class="tl-desc">Continue feed-wake-sleep cycles. Each cycle lasts ~2–3 hours. Keep environment bright and lively during awake times.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">🌇 2:00 – 5:00 PM</div>
+        <div class="tl-title">Afternoon Rhythm</div>
+        <div class="tl-desc">More feeding and napping cycles. A walk outside (weather permitting) is great for both baby and parents. Fresh air and gentle motion help baby sleep.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">🌆 5:00 – 7:00 PM</div>
+        <div class="tl-title">Evening Wind-Down</div>
+        <div class="tl-desc">This is often the fussy period. Cluster feeding is normal. Dim lights gradually. Gentle bath (every 2–3 days). Soft music or white noise.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">🌙 7:00 PM – 6:00 AM</div>
+        <div class="tl-title">Nighttime</div>
+        <div class="tl-desc">Keep lights dim, voices soft. Feed on demand (every 2–4 hours). Quick diaper changes, minimal stimulation. Baby back to sleep right away.</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <span><strong>Remember:</strong> Every baby is different. This is a gentle guide, not a strict schedule. Follow your baby's cues — they'll tell you what they need!</span>
+    </div>
+  </div>
+
+  <!-- FEEDING -->
+  <div class="section" id="feeding">
+    <h2 class="section-title">🍼 Feeding Guide</h2>
+
+    <div class="card pink">
+      <div class="card-icon">🤱</div>
+      <h3>Breastfeeding</h3>
+      <ul>
+        <li><span class="li-icon">⏰</span> Feed every 2–3 hours (8–12 times/day)</li>
+        <li><span class="li-icon">⏱</span> 10–20 minutes per breast</li>
+        <li><span class="li-icon">👀</span> Watch for hunger cues: rooting, lip smacking, hands to mouth</li>
+        <li><span class="li-icon">🤲</span> Support baby's head and body in a comfortable position</li>
+        <li><span class="li-icon">💧</span> Stay hydrated — drink water every feed</li>
+      </ul>
+    </div>
+
+    <div class="card lavender">
+      <div class="card-icon">🍼</div>
+      <h3>Bottle Feeding</h3>
+      <ul>
+        <li><span class="li-icon">📏</span> 60–90 ml per feed (first weeks), gradually increasing</li>
+        <li><span class="li-icon">🌡️</span> Warm milk to body temperature — test on wrist</li>
+        <li><span class="li-icon">↗️</span> Hold baby semi-upright at 45° angle</li>
+        <li><span class="li-icon">🫧</span> Burp after every 30–60 ml</li>
+        <li><span class="li-icon">🚫</span> Never microwave breast milk or formula</li>
+      </ul>
+    </div>
+
+    <div class="card mint">
+      <div class="card-icon">🫧</div>
+      <h3>Burping Techniques</h3>
+      <ul>
+        <li><span class="li-icon">1️⃣</span> <strong>Over shoulder:</strong> Hold baby against your shoulder, pat back gently</li>
+        <li><span class="li-icon">2️⃣</span> <strong>Sitting up:</strong> Sit baby on your lap, support chin, pat back</li>
+        <li><span class="li-icon">3️⃣</span> <strong>Face down:</strong> Lay across your lap, rub back in circles</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <span><strong>Signs baby is getting enough:</strong> 6+ wet diapers/day, steady weight gain, content between feeds, alert when awake.</span>
+    </div>
+  </div>
+
+  <!-- SLEEP -->
+  <div class="section" id="sleep">
+    <h2 class="section-title">😴 Sleep Guide</h2>
+
+    <div class="card lavender">
+      <div class="card-icon">🌙</div>
+      <h3>Sleep Basics</h3>
+      <ul>
+        <li><span class="li-icon">💤</span> Newborns sleep 14–17 hours per day</li>
+        <li><span class="li-icon">⏰</span> In stretches of 2–4 hours</li>
+        <li><span class="li-icon">📅</span> Day/night confusion is normal for first 6–8 weeks</li>
+        <li><span class="li-icon">🕐</span> Awake windows: only 45–90 minutes at a time</li>
+      </ul>
+    </div>
+
+    <div class="card sky">
+      <div class="card-icon">🛏️</div>
+      <h3>Safe Sleep Rules</h3>
+      <ul>
+        <li><span class="li-icon">⬆️</span> Always on their <strong>back</strong></li>
+        <li><span class="li-icon">🛡️</span> Firm, flat mattress with fitted sheet</li>
+        <li><span class="li-icon">🚫</span> No blankets, pillows, toys, or bumpers in crib</li>
+        <li><span class="li-icon">🌡️</span> Room temperature 20–22°C (68–72°F)</li>
+        <li><span class="li-icon">👨‍👩‍👧</span> Room-share (not bed-share) for first 6 months</li>
+      </ul>
+    </div>
+
+    <div class="card peach">
+      <div class="card-icon">🎵</div>
+      <h3>Sleep Cues & Soothing</h3>
+      <ul>
+        <li><span class="li-icon">👀</span> <strong>Tired signs:</strong> yawning, fussing, looking away, rubbing eyes</li>
+        <li><span class="li-icon">🤫</span> <strong>Shushing:</strong> Gentle "shhhh" near ear</li>
+        <li><span class="li-icon">🔊</span> <strong>White noise:</strong> Mimics womb sounds, helps settle</li>
+        <li><span class="li-icon">🫶</span> <strong>Swaddling:</strong> Snug wrap (arms in) until baby starts rolling</li>
+        <li><span class="li-icon">🪑</span> <strong>Rocking:</strong> Gentle rhythmic motion</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <span class="tip-icon">💡</span>
+      <span><strong>The 5 S's:</strong> Swaddle, Side/Stomach position (while holding), Shush, Swing, Suck — Dr. Harvey Karp's method for calming a fussy newborn.</span>
+    </div>
+  </div>
+
+  <!-- HYGIENE -->
+  <div class="section" id="hygiene">
+    <h2 class="section-title">🛁 Hygiene & Care</h2>
+
+    <div class="card mint">
+      <div class="card-icon">🛁</div>
+      <h3>Bathing</h3>
+      <ul>
+        <li><span class="li-icon">📅</span> 2–3 times per week is enough</li>
+        <li><span class="li-icon">🌡️</span> Water temperature: 37°C (98.6°F) — test with elbow</li>
+        <li><span class="li-icon">⏱</span> Keep baths short: 5–10 minutes</li>
+        <li><span class="li-icon">🧽</span> Sponge baths until umbilical cord falls off</li>
+        <li><span class="li-icon">🧴</span> Use fragrance-free, baby-specific products</li>
+        <li><span class="li-icon">⚠️</span> Never leave baby alone in water — not even for a second</li>
+      </ul>
+    </div>
+
+    <div class="card peach">
+      <div class="card-icon">🧷</div>
+      <h3>Diaper Changing</h3>
+      <ul>
+        <li><span class="li-icon">🔄</span> Change every 2–3 hours or after every poop</li>
+        <li><span class="li-icon">🧻</span> Wipe front to back (especially for girls)</li>
+        <li><span class="li-icon">🧴</span> Apply barrier cream to prevent rash</li>
+        <li><span class="li-icon">🌬️</span> Let skin air-dry when possible</li>
+        <li><span class="li-icon">📝</span> Expect 8–12 diapers per day</li>
+      </ul>
+    </div>
+
+    <div class="card yellow">
+      <div class="card-icon">🫧</div>
+      <h3>Umbilical Cord Care</h3>
+      <ul>
+        <li><span class="li-icon">🩹</span> Keep dry and clean — fold diaper below it</li>
+        <li><span class="li-icon">⏳</span> Falls off naturally in 1–3 weeks</li>
+        <li><span class="li-icon">🚫</span> Don't pull it — even if it's hanging</li>
+        <li><span class="li-icon">⚠️</span> See doctor if: red, smelly, or oozing</li>
+      </ul>
+    </div>
+
+    <div class="card pink">
+      <div class="card-icon">💅</div>
+      <h3>Nail Care & Skin</h3>
+      <ul>
+        <li><span class="li-icon">✂️</span> Trim nails when baby is sleeping</li>
+        <li><span class="li-icon">🧴</span> Moisturize dry or peeling skin (normal in first weeks)</li>
+        <li><span class="li-icon">👃</span> Clean nose with saline drops if congested</li>
+        <li><span class="li-icon">👂</span> Only clean outer ear — never insert anything</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HEALTH -->
+  <div class="section" id="health">
+    <h2 class="section-title">💊 Health & Safety</h2>
+
+    <div class="card pink">
+      <div class="card-icon">🌡️</div>
+      <h3>When to Call the Doctor</h3>
+      <ul>
+        <li><span class="li-icon">🔴</span> Fever above 38°C (100.4°F) — <strong>urgent for newborns</strong></li>
+        <li><span class="li-icon">🔴</span> Difficulty breathing or blue lips</li>
+        <li><span class="li-icon">🟡</span> Refusing feeds for 2+ sessions</li>
+        <li><span class="li-icon">🟡</span> No wet diaper for 6+ hours</li>
+        <li><span class="li-icon">🟡</span> Excessive crying that won't stop</li>
+        <li><span class="li-icon">🟡</span> Yellow skin/eyes (jaundice) worsening after day 3</li>
+        <li><span class="li-icon">🟡</span> Unusual rash or skin changes</li>
+      </ul>
+    </div>
+
+    <div class="card sky">
+      <div class="card-icon">💉</div>
+      <h3>Vaccinations</h3>
+      <ul>
+        <li><span class="li-icon">🏥</span> Hepatitis B: at birth</li>
+        <li><span class="li-icon">📅</span> First round of vaccines: 2 months</li>
+        <li><span class="li-icon">📋</span> Keep a vaccination record</li>
+        <li><span class="li-icon">🤒</span> Mild fever after vaccines is normal</li>
+      </ul>
+    </div>
+
+    <div class="card lavender">
+      <div class="card-icon">🧠</div>
+      <h3>Development Milestones (0–3 months)</h3>
+      <ul>
+        <li><span class="li-icon">👁️</span> Follows objects with eyes</li>
+        <li><span class="li-icon">😊</span> First social smile (around 6–8 weeks)</li>
+        <li><span class="li-icon">🗣️</span> Coos and makes vowel sounds</li>
+        <li><span class="li-icon">💪</span> Lifts head briefly during tummy time</li>
+        <li><span class="li-icon">✊</span> Grasps your finger</li>
+      </ul>
+    </div>
+
+    <div class="card mint">
+      <div class="card-icon">💚</div>
+      <h3>Parent Self-Care</h3>
+      <ul>
+        <li><span class="li-icon">😴</span> Sleep when baby sleeps — seriously</li>
+        <li><span class="li-icon">🤝</span> Accept help from family and friends</li>
+        <li><span class="li-icon">💧</span> Stay hydrated and eat well</li>
+        <li><span class="li-icon">🫂</span> It's okay to feel overwhelmed — talk to someone</li>
+        <li><span class="li-icon">❤️</span> You're doing an amazing job</li>
+      </ul>
+    </div>
+
+    <div class="tip">
+      <span class="tip-icon">⚠️</span>
+      <span>This app provides general guidance only. Always consult your pediatrician for medical advice specific to your baby.</span>
+    </div>
+  </div>
+
+  <!-- TRACKER -->
+  <div class="section" id="tracker">
+    <h2 class="section-title">📊 Daily Tracker</h2>
+    <p style="font-size:0.88em;color:var(--text-light);margin-bottom:16px;line-height:1.7">
+      Tap to log feeds, sleep, and diaper changes. Data stays on your device.
+    </p>
+
+    <div class="tracker-grid">
+      <button class="tracker-btn" onclick="logEvent('feed')" id="feed-btn">
+        <span class="t-icon">🍼</span>
+        <span class="t-label">Feed</span>
+        <span class="t-count" id="feed-count">0</span>
+      </button>
+      <button class="tracker-btn" onclick="logEvent('sleep')" id="sleep-btn">
+        <span class="t-icon">😴</span>
+        <span class="t-label">Sleep</span>
+        <span class="t-count" id="sleep-count">0</span>
+      </button>
+      <button class="tracker-btn" onclick="logEvent('diaper')" id="diaper-btn">
+        <span class="t-icon">🧷</span>
+        <span class="t-label">Diaper</span>
+        <span class="t-count" id="diaper-count">0</span>
+      </button>
+    </div>
+
+    <div class="tracker-log" id="tracker-log"></div>
+
+    <div style="text-align:center;margin-top:16px;">
+      <button onclick="clearTracker()" style="background:none;border:1px solid #e0d8d0;color:var(--text-light);padding:8px 20px;border-radius:12px;font-size:0.8em;cursor:pointer;font-family:inherit;">Reset Today</button>
+    </div>
+
+    <div class="tip" style="margin-top:18px;">
+      <span class="tip-icon">💡</span>
+      <span><strong>Healthy targets:</strong> 8–12 feeds, 14–17 hours sleep, 8–12 diaper changes per day for newborns.</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav" id="bottom-nav">
+  <button class="bnav-item active" data-tab="routine"><span class="bi-icon">🕐</span><span class="bi-label">Routine</span></button>
+  <button class="bnav-item" data-tab="feeding"><span class="bi-icon">🍼</span><span class="bi-label">Feeding</span></button>
+  <button class="bnav-item" data-tab="sleep"><span class="bi-icon">😴</span><span class="bi-label">Sleep</span></button>
+  <button class="bnav-item" data-tab="hygiene"><span class="bi-icon">🛁</span><span class="bi-label">Hygiene</span></button>
+  <button class="bnav-item" data-tab="health"><span class="bi-icon">💊</span><span class="bi-label">Health</span></button>
+  <button class="bnav-item" data-tab="tracker"><span class="bi-icon">📊</span><span class="bi-label">Tracker</span></button>
+</div>
+
+<script>
+// Navigation
+const allNavs = document.querySelectorAll('.nav-pill, .bnav-item');
+const sections = document.querySelectorAll('.section');
+
+function switchTab(tab) {
+  sections.forEach(s => s.classList.toggle('active', s.id === tab));
+  allNavs.forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
+}
+
+allNavs.forEach(n => n.addEventListener('click', () => switchTab(n.dataset.tab)));
+
+// Floating bubbles
+const bubblesEl = document.getElementById('bubbles');
+const bColors = ['var(--pink)', 'var(--lavender)', 'var(--mint)', 'var(--peach)', 'var(--sky)', 'var(--yellow)'];
+for (let i = 0; i < 15; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = 20 + Math.random() * 80;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    background:${bColors[Math.floor(Math.random()*bColors.length)]};
+    animation-duration:${10+Math.random()*20}s;
+    animation-delay:${-Math.random()*20}s;
+  `;
+  bubblesEl.appendChild(b);
+}
+
+// Tracker
+const STORAGE_KEY = 'baby-tracker-' + new Date().toISOString().slice(0,10);
+let trackerData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"feed":[],"sleep":[],"diaper":[]}');
+const icons = { feed: '🍼', sleep: '😴', diaper: '🧷' };
+const labels = { feed: 'Feed', sleep: 'Sleep', diaper: 'Diaper change' };
+const btnClass = { feed: 'fed', sleep: 'slept', diaper: 'diaper' };
+
+function logEvent(type) {
+  const now = new Date();
+  const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  trackerData[type].push(time);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(trackerData));
+  updateTracker();
+  // Animation
+  const btn = document.getElementById(type + '-btn');
+  btn.classList.add(btnClass[type]);
+  setTimeout(() => btn.classList.remove(btnClass[type]), 600);
+}
+
+function updateTracker() {
+  ['feed','sleep','diaper'].forEach(t => {
+    document.getElementById(t + '-count').textContent = trackerData[t].length;
+  });
+  // Log
+  const all = [];
+  ['feed','sleep','diaper'].forEach(t => {
+    trackerData[t].forEach(time => all.push({ type: t, time }));
+  });
+  all.sort((a, b) => b.time.localeCompare(a.time));
+  document.getElementById('tracker-log').innerHTML = all.map(e =>
+    `<div class="log-entry"><span class="log-time">${e.time}</span>${icons[e.type]} ${labels[e.type]}</div>`
+  ).join('');
+}
+
+function clearTracker() {
+  if (confirm('Reset all entries for today?')) {
+    trackerData = { feed: [], sleep: [], diaper: [] };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(trackerData));
+    updateTracker();
+  }
+}
+
+updateTracker();
+</script>
+</body>
+</html>
